@@ -20,7 +20,7 @@ public interface InvoiceRepository extends JpaRepository<Invoice, UUID> {
     @EntityGraph(attributePaths = {"project", "project.client", "items"})
     Optional<Invoice> findByIdAndOwnerId(UUID id, UUID ownerId);
 
-    @EntityGraph(attributePaths = {"project", "project.client", "items"})
+    @EntityGraph(attributePaths = {"project", "project.client"})
     @Query("""
             SELECT i FROM Invoice i
             WHERE i.owner.id = :ownerId
@@ -35,7 +35,7 @@ public interface InvoiceRepository extends JpaRepository<Invoice, UUID> {
                                @Param("today") LocalDate today,
                                Pageable pageable);
 
-    @EntityGraph(attributePaths = {"project", "project.client", "items"})
+    @EntityGraph(attributePaths = {"project", "project.client"})
     List<Invoice> findTop5ByOwnerIdOrderByCreatedAtDesc(UUID ownerId);
 
     @Query("SELECT COALESCE(SUM(i.totalAmount), 0) FROM Invoice i WHERE i.owner.id = :ownerId AND i.status = :status")
